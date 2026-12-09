@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.LineChart?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.auction.client.controller.AuctionRoomController" styleClass="app-root">
+    <top>
+        <HBox spacing="12" alignment="CENTER_LEFT" styleClass="header">
+            <Button text="← Danh sách" onAction="#handleBack" styleClass="header-button"/>
+            <Label fx:id="nameLabel" styleClass="header-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="statusLabel" styleClass="badge"/>
+        </HBox>
+    </top>
+    <left>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefWidth="370" styleClass="form-scroll">
+            <content>
+                <VBox spacing="11" styleClass="panel">
+                    <Label text="THÔNG TIN SẢN PHẨM" styleClass="eyebrow"/>
+                    <StackPane styleClass="product-image-frame" prefHeight="180" minHeight="150">
+                        <ImageView fx:id="productImageView" fitWidth="300" fitHeight="170"
+                                   preserveRatio="true" smooth="true" visible="false"/>
+                        <Label fx:id="productImagePlaceholder" text="Chưa có ảnh sản phẩm"
+                               styleClass="image-placeholder"/>
+                    </StackPane>
+                    <Label fx:id="typeLabel" wrapText="true" styleClass="section-title"/>
+                    <Label fx:id="conditionLabel" wrapText="true" styleClass="hint"/>
+                    <Label fx:id="locationLabel" wrapText="true" styleClass="hint"/>
+                    <Label fx:id="incrementLabel" wrapText="true" styleClass="hint"/>
+                    <Label fx:id="descriptionLabel" wrapText="true" styleClass="hint"/>
+                    <Label fx:id="sellerLabel" styleClass="hint" wrapText="true"/>
+                    <Separator/>
+                    <Label text="Giá hiện tại" styleClass="hint"/>
+                    <Label fx:id="priceLabel" styleClass="price"/>
+                    <Label fx:id="bidderLabel" wrapText="true"/>
+                    <Label fx:id="timeLabel" styleClass="timer" wrapText="true"/>
+                    <Separator/>
+                    <Label text="Đặt giá của bạn" styleClass="section-title"/>
+                    <TextField fx:id="bidField" promptText="Nhập số tiền (VND)" onAction="#handleBid"/>
+                    <Button fx:id="bidButton" text="Đặt giá ngay" onAction="#handleBid"
+                            styleClass="primary" maxWidth="Infinity"/>
+                    <Separator/>
+                    <Label text="ĐẤU GIÁ TỰ ĐỘNG" styleClass="eyebrow"/>
+                    <TextField fx:id="autoBidField" promptText="Giá tối đa bạn sẵn sàng trả (VND)"/>
+                    <TextField fx:id="autoBidIncrementField" promptText="Bước giá (VND)"/>
+                    <Button fx:id="autoBidButton" text="Bật đấu giá tự động" onAction="#handleAutoBid"
+                            maxWidth="Infinity"/>
+                    <Label fx:id="autoBidHint"
+                           text="Hệ thống tự nâng giá khi cần, không vượt quá mức tối đa bạn đặt."
+                           styleClass="hint" wrapText="true"/>
+                    <Button fx:id="payButton" text="Thanh toán" onAction="#handlePay"
+                            styleClass="primary" maxWidth="Infinity"/>
+                    <Button fx:id="cancelButton" text="Hủy phiên đấu giá" onAction="#handleCancel"
+                            styleClass="danger" maxWidth="Infinity"/>
+                    <Label fx:id="messageLabel" wrapText="true" styleClass="error"/>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </left>
+    <center>
+        <VBox spacing="14" styleClass="page-content">
+            <VBox spacing="8" styleClass="surface-card" VBox.vgrow="ALWAYS">
+                <LineChart fx:id="priceChart" title="Diễn biến giá đấu" animated="false" legendVisible="false" VBox.vgrow="ALWAYS">
+                    <xAxis><CategoryAxis label="Thời gian"/></xAxis>
+                    <yAxis><NumberAxis label="Giá (VND)" forceZeroInRange="false"/></yAxis>
+                </LineChart>
+            </VBox>
+            <VBox spacing="10" styleClass="surface-card" prefHeight="210">
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="Lịch sử đặt giá" styleClass="section-title"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label text="Mới nhất ở trên" styleClass="hint"/>
+                </HBox>
+                <ListView fx:id="historyList" VBox.vgrow="ALWAYS"/>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>

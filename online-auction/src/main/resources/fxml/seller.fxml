@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.auction.client.controller.SellerController" styleClass="app-root">
+    <top>
+        <HBox spacing="12" alignment="CENTER_LEFT" styleClass="header">
+            <Button text="← Quay lại" onAction="#handleBack" styleClass="header-button"/>
+            <Label text="Quản lý sản phẩm đấu giá" styleClass="header-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="KHU VỰC NGƯỜI BÁN" styleClass="badge"/>
+        </HBox>
+    </top>
+    <center>
+        <HBox spacing="18" styleClass="page-content">
+            <VBox spacing="12" HBox.hgrow="ALWAYS">
+                <VBox spacing="5">
+                    <Label text="Sản phẩm của bạn" styleClass="page-title"/>
+                    <Label text="Chọn một phiên để xem thông tin, chỉnh sửa hoặc quản lý trạng thái."
+                           styleClass="page-subtitle" wrapText="true"/>
+                </VBox>
+                <VBox spacing="12" styleClass="surface-card" VBox.vgrow="ALWAYS">
+                    <TextField fx:id="searchField" promptText="Tìm sản phẩm, danh mục hoặc trạng thái..."/>
+                    <TableView fx:id="table" VBox.vgrow="ALWAYS" styleClass="auction-table">
+                        <columns>
+                            <TableColumn fx:id="idCol" text="ID" prefWidth="50"/>
+                            <TableColumn fx:id="nameCol" text="Sản phẩm" prefWidth="210"/>
+                            <TableColumn fx:id="typeCol" text="Danh mục" prefWidth="125"/>
+                            <TableColumn fx:id="priceCol" text="Giá hiện tại" prefWidth="140"/>
+                            <TableColumn fx:id="statusCol" text="Trạng thái" prefWidth="120"/>
+                            <TableColumn fx:id="endCol" text="Kết thúc" prefWidth="170"/>
+                        </columns>
+                    </TableView>
+                    <HBox spacing="9">
+                        <Button text="Cập nhật" onAction="#handleUpdate" styleClass="primary"/>
+                        <Button text="Xóa" onAction="#handleDelete" styleClass="danger"/>
+                        <Button text="Hủy phiên" onAction="#handleCancel" styleClass="danger"/>
+                    </HBox>
+                </VBox>
+            </VBox>
+
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefWidth="405" minWidth="385"
+                        styleClass="form-scroll">
+                <content>
+                    <VBox spacing="10" styleClass="panel" prefWidth="385">
+                        <Label text="TẠO / CHỈNH SỬA" styleClass="eyebrow"/>
+                        <Label text="Thông tin sản phẩm" styleClass="section-title"/>
+                        <Label text="Ảnh sản phẩm" styleClass="field-label"/>
+                        <StackPane styleClass="image-upload-preview" minHeight="155" prefHeight="155">
+                            <ImageView fx:id="imagePreview" fitWidth="330" fitHeight="145"
+                                       preserveRatio="true" smooth="true" visible="false"/>
+                            <Label fx:id="imagePlaceholder" text="Chưa có ảnh sản phẩm&#10;PNG, JPG hoặc GIF · tối đa 1 MB"
+                                   styleClass="image-placeholder" wrapText="true"/>
+                        </StackPane>
+                        <HBox spacing="8">
+                            <Button text="＋ Chọn ảnh từ máy tính" onAction="#handleChooseImage" styleClass="primary"/>
+                            <Button text="Bỏ ảnh" onAction="#handleRemoveImage"/>
+                        </HBox>
+                        <Label fx:id="imageNameLabel" text="Ảnh giúp người mua đánh giá sản phẩm dễ hơn."
+                               styleClass="hint" wrapText="true"/>
+
+                        <Label text="Danh mục" styleClass="field-label"/>
+                        <ComboBox fx:id="typeCombo" maxWidth="Infinity"/>
+                        <Label text="Tên sản phẩm *" styleClass="field-label"/>
+                        <TextField fx:id="nameField" promptText="Ví dụ: iPhone 14 Pro Max 256GB"/>
+                        <Label fx:id="extraLabel" text="Thương hiệu" styleClass="field-label"/>
+                        <TextField fx:id="extraField" promptText="Nhập thông tin theo danh mục"/>
+                        <Label text="Tình trạng sản phẩm *" styleClass="field-label"/>
+                        <ComboBox fx:id="conditionCombo" maxWidth="Infinity"/>
+                        <Label text="Địa điểm giao nhận" styleClass="field-label"/>
+                        <TextField fx:id="locationField" promptText="Ví dụ: Cầu Giấy, Hà Nội"/>
+                        <Label text="Mô tả chi tiết" styleClass="field-label"/>
+                        <TextArea fx:id="descriptionArea" prefRowCount="4" wrapText="true"
+                                  promptText="Mô tả tình trạng, phụ kiện đi kèm, nguồn gốc, bảo hành..."/>
+
+                        <Label text="Giá khởi điểm (VND) *" styleClass="field-label"/>
+                        <TextField fx:id="priceField" promptText="Ví dụ: 1000000"/>
+                        <Label text="Bước giá tối thiểu (VND) *" styleClass="field-label"/>
+                        <TextField fx:id="incrementField" promptText="Ví dụ: 10000"/>
+                        <Label text="Bắt đầu sau (phút) · 0 là bắt đầu ngay" styleClass="field-label" wrapText="true"/>
+                        <TextField fx:id="delayField" promptText="0"/>
+                        <Label text="Thời lượng phiên (phút) *" styleClass="field-label"/>
+                        <TextField fx:id="durationField" promptText="60"/>
+                        <Button text="＋  Tạo phiên đấu giá mới" onAction="#handleCreate"
+                                styleClass="primary" maxWidth="Infinity"/>
+                        <Label fx:id="messageLabel" wrapText="true" styleClass="error"/>
+                        <Label text="* Thông tin bắt buộc. Ảnh không bắt buộc nhưng được khuyến khích."
+                               styleClass="hint" wrapText="true"/>
+                    </VBox>
+                </content>
+            </ScrollPane>
+        </HBox>
+    </center>
+</BorderPane>

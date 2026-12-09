@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.auction.client.controller.AdminController" styleClass="app-root">
+    <top>
+        <HBox spacing="12" alignment="CENTER_LEFT" styleClass="header">
+            <Button text="← Quay lại" onAction="#handleBack" styleClass="header-button"/>
+            <Label text="Quản lý người dùng" styleClass="header-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="QUẢN TRỊ VIÊN" styleClass="badge"/>
+        </HBox>
+    </top>
+    <center>
+        <VBox spacing="16" styleClass="page-content">
+            <VBox spacing="5">
+                <Label text="Danh sách tài khoản" styleClass="page-title"/>
+                <Label text="Theo dõi thông tin thành viên và quản lý quyền truy cập hệ thống." styleClass="page-subtitle"/>
+            </VBox>
+            <VBox spacing="12" styleClass="surface-card" VBox.vgrow="ALWAYS">
+                <TextField fx:id="searchField" promptText="Tìm theo tên đăng nhập, email, số điện thoại hoặc vai trò..."/>
+                <TableView fx:id="table" VBox.vgrow="ALWAYS" styleClass="auction-table">
+                    <columns>
+                        <TableColumn fx:id="idCol" text="ID" prefWidth="65"/>
+                        <TableColumn fx:id="usernameCol" text="Tên đăng nhập" prefWidth="190"/>
+                        <TableColumn fx:id="roleCol" text="Vai trò" prefWidth="140"/>
+                        <TableColumn fx:id="phoneCol" text="Số điện thoại" prefWidth="170"/>
+                        <TableColumn fx:id="emailCol" text="Email" prefWidth="290"/>
+                    </columns>
+                </TableView>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Button text="Xóa người dùng" onAction="#handleDelete" styleClass="danger"/>
+                    <Button text="Làm mới danh sách" onAction="#handleRefresh"/>
+                    <Label fx:id="messageLabel" styleClass="error"/>
+                </HBox>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>

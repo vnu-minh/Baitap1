@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.auction.client.controller.RegisterController" styleClass="auth-screen">
+    <padding><Insets top="18" right="18" bottom="18" left="18"/></padding>
+    <VBox spacing="9" maxWidth="450" styleClass="auth-card" alignment="CENTER_LEFT">
+        <Label text="THAM GIA AUCTION HUB" styleClass="eyebrow"/>
+        <Label text="Tạo tài khoản" styleClass="auth-title"/>
+        <Label text="Điền thông tin bên dưới để đăng ký thành viên mới." styleClass="auth-subtitle" wrapText="true"/>
+        <Label text="Tên đăng nhập"/>
+        <TextField fx:id="usernameField" promptText="3-30 ký tự: chữ, số, dấu chấm, gạch dưới"/>
+        <Label text="Mật khẩu"/>
+        <PasswordField fx:id="passwordField" promptText="Ít nhất 6 ký tự"/>
+        <Label text="Nhập lại mật khẩu"/>
+        <PasswordField fx:id="confirmField" promptText="Nhập lại mật khẩu"/>
+        <Label text="Số điện thoại"/>
+        <TextField fx:id="phoneField" promptText="Ví dụ: 0912345678"/>
+        <Label text="Email"/>
+        <TextField fx:id="emailField" promptText="Ví dụ: ten@gmail.com"/>
+        <Label text="Vai trò tham gia"/>
+        <ComboBox fx:id="roleCombo" maxWidth="Infinity"/>
+        <HBox spacing="10">
+            <padding><Insets top="8"/></padding>
+            <Button text="Đăng ký" onAction="#handleRegister" styleClass="primary" HBox.hgrow="ALWAYS" maxWidth="Infinity" defaultButton="true"/>
+            <Button text="Hủy" onAction="#handleCancel"/>
+        </HBox>
+        <Label fx:id="messageLabel" styleClass="error" wrapText="true" minHeight="18"/>
+    </VBox>
+</StackPane>
